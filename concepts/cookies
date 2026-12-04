@@ -1,0 +1,136 @@
+# 🍪 Cookies & Sessions
+
+HTTP is a stateless protocol. Each request is independent unless the application uses mechanisms to maintain state.
+
+Cookies and sessions are commonly used to identify users and maintain authenticated sessions.
+
+## 🍪 Cookies
+
+A cookie is a small piece of data stored by the browser and sent to the server with matching requests.
+
+A server can create a cookie using the `Set-Cookie` response header.
+
+Example:
+
+```http
+HTTP/1.1 200 OK
+Set-Cookie: sessionid=abc123; Secure; HttpOnly; SameSite=Lax
+```
+
+The browser sends it in subsequent requests:
+
+```http
+GET /dashboard HTTP/1.1
+Host: example.com
+Cookie: sessionid=abc123
+```
+
+## 🔑 Important Cookie Attributes
+
+| Attribute | Description |
+|---|---|
+| `Secure` | Sends the cookie only over secure connections |
+| `HttpOnly` | Prevents JavaScript from accessing the cookie |
+| `SameSite` | Controls cross-site cookie sending |
+| `Domain` | Defines which domains can receive the cookie |
+| `Path` | Restricts the cookie to a URL path |
+| `Expires` | Sets an expiration date |
+| `Max-Age` | Sets the cookie lifetime in seconds |
+
+### SameSite Values
+
+| Value | Description |
+|---|---|
+| `Strict` | Restricts cross-site cookie sending |
+| `Lax` | Allows certain cross-site top-level navigations |
+| `None` | Allows cross-site sending; requires `Secure` in modern browsers |
+
+## 🗂️ Sessions
+
+A session is server-side state associated with a client.
+
+A typical session workflow:
+
+1. User authenticates.
+2. Server creates a session.
+3. Server generates a session identifier.
+4. Browser stores the identifier in a cookie.
+5. Browser sends the cookie with subsequent requests.
+6. Server uses the identifier to retrieve the session.
+
+Example:
+
+```text
+Browser
+   |
+   | Login credentials
+   v
+Web Server
+   |
+   | Creates session
+   v
+Session Store
+   |
+   | Returns session ID
+   v
+Browser Cookie
+```
+
+## 🔐 Session Security
+
+Important security properties:
+
+- Generate unpredictable session identifiers.
+- Regenerate session IDs after authentication or privilege changes.
+- Invalidate sessions after logout.
+- Set appropriate expiration times.
+- Use HTTPS and the `Secure` attribute.
+- Use `HttpOnly` for session cookies.
+- Apply an appropriate `SameSite` policy.
+- Avoid exposing session identifiers in URLs.
+
+## ⚠️ Common Vulnerabilities
+
+| Vulnerability | Description |
+|---|---|
+| Session Hijacking | Attacker obtains and reuses a valid session |
+| Session Fixation | Victim is forced to authenticate using an attacker-known session ID |
+| Session Prediction | Session identifiers are predictable |
+| Cookie Theft | Session cookie is exposed or stolen |
+| Insecure Cookie Configuration | Security attributes are missing or incorrectly configured |
+
+## 🧠 Important Distinctions
+
+| Cookie | Session |
+|---|---|
+| Stored by the browser | Usually stored server-side |
+| Can contain data | Contains application state |
+| Sent with matching requests | Identified through a session token |
+| Can persist across browser restarts | Lifetime depends on application configuration |
+
+A cookie does not necessarily represent a session. Applications can also use cookies for preferences, analytics and other purposes.
+
+## ⚡ Quick Reference
+
+```http
+Set-Cookie: sessionid=abc123; Secure; HttpOnly; SameSite=Lax
+```
+
+```http
+Cookie: sessionid=abc123
+```
+
+Important attributes:
+
+```text
+Secure
+HttpOnly
+SameSite=Strict
+SameSite=Lax
+SameSite=None
+Domain
+Path
+Expires
+Max-Age
+```
+
