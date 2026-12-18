@@ -1,8 +1,8 @@
-# JavaScript Obfuscation Cheat Shee
+# 🔍 JavaScript Obfuscation Cheat Sheet
 
 A practical reference for identifying, understanding, and deobfuscating JavaScript code.
 
-## 1. What Is JavaScript Obfuscation?
+## 1. 🧩 What Is JavaScript Obfuscation?
 
 JavaScript obfuscation is the process of transforming source code to make it harder to read and understand while preserving its functionality.
 
@@ -15,7 +15,7 @@ It is commonly used to:
 
 **Important:** Obfuscation is not encryption. The browser still needs to interpret and execute the JavaScript code.
 
-## 2. Common Obfuscation Techniques
+## 2. 🔐 Common Obfuscation Techniques
 
 ### Minification
 
@@ -40,6 +40,8 @@ Minification reduces file size but does not necessarily hide the underlying logi
 ### Variable Renaming
 
 Replaces meaningful variable and function names with short or meaningless identifiers.
+
+Original:
 
 ```javascript
 var username = "admin";
@@ -129,7 +131,7 @@ function calculate() {
 
 The logic is preserved, but the execution flow becomes harder to follow.
 
-## 3. Common JavaScript Functions to Recognize
+## 3. ⚙️ Common JavaScript Functions to Recognize
 
 | Function | Purpose |
 |---|---|
@@ -188,7 +190,7 @@ Output:
 Hello World
 ```
 
-## 4. JavaScript Execution Patterns
+## 4. 🧪 JavaScript Execution Patterns
 
 Obfuscated JavaScript sometimes reconstructs code dynamically.
 
@@ -220,7 +222,7 @@ Output:
 
 Avoid executing unknown code directly. Decode and inspect it first.
 
-## 5. Deobfuscation Workflow
+## 5. 🔬 Deobfuscation Workflow
 
 A practical workflow for analyzing an obfuscated JavaScript file:
 
@@ -233,7 +235,7 @@ A practical workflow for analyzing an obfuscated JavaScript file:
 7. Trace function calls and understand the execution flow.
 8. Inspect dynamically generated code before execution.
 
-### Useful Browser Developer Tools
+### Browser Developer Tools
 
 | Tool | Purpose |
 |---|---|
@@ -244,7 +246,7 @@ A practical workflow for analyzing an obfuscated JavaScript file:
 | Debugger | Set breakpoints and follow execution |
 | Search | Find strings and function references |
 
-## 6. Useful Tools
+## 6. 🛠️ Useful Tools
 
 ### JavaScript Beautifiers
 
@@ -272,7 +274,7 @@ grep -nE 'eval|atob|btoa|fromCharCode|Function' script.js
 grep -Eo 'https?://[^" ]+' script.js
 ```
 
-## 7. Quick Reference
+## 7. 📌 Quick Reference
 
 | Pattern | What to investigate |
 |---|---|
@@ -286,10 +288,21 @@ grep -Eo 'https?://[^" ]+' script.js
 | Large string arrays | Encoded or hidden strings |
 | `while` + `switch` | Possible control flow flattening |
 
-## 8. Security Considerations
+## 8. 🛡️ Security Considerations
 
 - Obfuscation does not protect secrets embedded in client-side JavaScript.
 - API keys and sensitive credentials should never be exposed in frontend code.
+- Client-side validation must not replace server-side validation.
+- Obfuscated code should be analyzed carefully before execution.
+- Obfuscation is not inherently malicious, but it can also be used to conceal malicious behavior.
+
+## 📚 References
+
+- [Hack The Box - JavaScript Deobfuscation](https://academy.hackthebox.com/)
+- [MDN - JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [OWASP - Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)
+- [de4js](https://lelinhtinh.github.io/de4js/)
+- [CyberChef](https://gchq.github.io/CyberChef/)
 - Client-side validation must not replace server-side validation.
 - Obfuscated code should be analyzed carefully before execution.
 - Obfuscation is not inherently malicious, but it can also be used to conceal malicious behavior.
